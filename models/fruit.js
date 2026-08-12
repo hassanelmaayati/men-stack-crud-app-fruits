@@ -8,3 +8,7 @@ const fruitSchema = new mongoose.Schema({
 });
 
 const Fruit = mongoose.model("Fruit", fruitSchema); // create model
+
+// models/fruit.js
+
+module.exports = Fruit;
