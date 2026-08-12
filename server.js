@@ -1,25 +1,33 @@
-const dotenv =require("dotenv");
-dotenv.config();
-const express = require("express");
-const mongoose = require("mongoose"); 
+/* eslint-disable no-console */
 
+require('dotenv').config();
+const express = require('express');
+const mongoose = require('mongoose');
+const morgan = require('morgan');
+
+// Models
+const Fruit = require('./models/fruit');
 
 const app = express();
+
+// MIDDLEWARE
+app.use(morgan('dev'));
+
+// MONGO DB CONNECTION
 mongoose.connect(process.env.MONGODB_URI);
-mongoose.connection.on("connected", () => {
-  console.log(`Connected to MongoDB ${mongoose.connection.name}.`);})
+mongoose.connection.on('connected', () => {
+  console.log(`Connected to MongoDB ${mongoose.connection.name}.`);
+});
 
-app.get("/",async (req,res)=>{
-  res.render("index.ejs")
-})
+app.get('/', (req, res) => {
+  res.render('index.ejs');
+});
 
+// Fruits
+app.get('/fruits/new', (req, res) => {
+  res.render('fruits/new.ejs');
+});
 
-
-
-
-
-
-
-app.listen(3000, ()=>{
-  console.log("listening on port 3000")
-})
+app.listen(3000, () => {
+  console.log('server is running!!!!');
+});
