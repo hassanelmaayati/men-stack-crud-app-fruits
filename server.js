@@ -5,7 +5,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const morgan = require('morgan');
 const methodOverride = require('method-override');
-
+const path = require("path");
 // Models
 const Fruit = require('./models/fruit');
 
@@ -15,6 +15,8 @@ const app = express();
 app.use(express.urlencoded({ extended: false }));
 app.use(methodOverride('_method'));
 app.use(morgan('dev'));
+app.use(express.static(path.join(__dirname, "public")));
+
 
 // MONGO DB CONNECTION
 mongoose.connect(process.env.MONGODB_URI);
